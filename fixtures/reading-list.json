@@ -1,0 +1,85 @@
+{
+	"fixture": 1,
+	"description": "Without the Reading List, its items are left out and the rest stay.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "safari-bookmarks",
+				"args": [
+					"-convert",
+					"xml1",
+					"-o",
+					"-",
+					"Library/Safari/Bookmarks.plist"
+				],
+				"status": 0,
+				"stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeProxy</string><key>Title</key><string>History</string><key>WebBookmarkUUID</key><string>h0</string></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>BookmarksBar</string><key>WebBookmarkUUID</key><string>b0</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s1</string><key>URLString</key><string>https://www.apple.com/</string><key>URIDictionary</key><dict><key>title</key><string>Apple &amp; Co</string></dict><key>Sync</key><dict><key>Key</key><string>x</string><key>ServerData</key><data>\n\tAAEC\n\t</data></dict></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>Papers</string><key>WebBookmarkUUID</key><string>f1</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s2</string><key>URLString</key><string>https://www.nber.org/papers</string><key>URIDictionary</key><dict><key>title</key><string>NBER Working Papers</string></dict></dict></array></dict></array></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>BookmarksMenu</string><key>WebBookmarkUUID</key><string>m0</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s3</string><key>URLString</key><string>javascript:void(0)</string><key>URIDictionary</key><dict><key>title</key><string>Bookmarklet</string></dict></dict></array></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>com.apple.ReadingList</string><key>WebBookmarkUUID</key><string>rl</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>r1</string><key>URLString</key><string>https://example.com/long-read</string><key>URIDictionary</key><dict><key>title</key><string>A long read</string></dict><key>ReadingList</key><dict><key>DateAdded</key><date>2025-12-31T09:00:00Z</date><key>PreviewText</key><string>Why tiling\nwindow managers &amp; launchers matter.</string></dict></dict></array></dict></array><key>Title</key><string></string><key>WebBookmarkFileVersion</key><integer>1</integer><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>WebBookmarkUUID</key><string>root</string></dict>\n</plist>\n",
+				"stderr": ""
+			}
+		]
+	},
+	"preferences": {
+		"readingList": false,
+		"safari": true
+	},
+	"steps": [
+		{
+			"query": "long read",
+			"expect": {
+				"rows": []
+			}
+		},
+		{
+			"query": "apple",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Favorites"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInSafari",
+									"data": {
+										"url": "https://www.apple.com/"
+									}
+								},
+								"title": "Open in Safari"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://www.apple.com/"
+							},
+							{
+								"copy": "https://www.apple.com/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "safari/s1",
+						"keywords": [
+							"apple.com",
+							"Favorites"
+						],
+						"subtitle": "https://www.apple.com/",
+						"title": "Apple & Co"
+					}
+				],
+				"selected": 0
+			}
+		}
+	]
+}

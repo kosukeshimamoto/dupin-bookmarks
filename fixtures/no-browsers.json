@@ -1,0 +1,32 @@
+{
+	"fixture": 1,
+	"description": "Both browsers start off, so one row says to choose them.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"actions": [],
+						"icon": "sf:gearshape",
+						"id": "setup/browsers",
+						"subtitle": "Settings → Extensions → Bookmarks: turn on Safari, Chrome or both",
+						"title": "Choose the browsers to search"
+					}
+				],
+				"selected": 0
+			}
+		}
+	]
+}

@@ -1,0 +1,81 @@
+{
+	"fixture": 1,
+	"description": "With the default browser and the last used profile, Enter opens the URL and only that profile is listed.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chrome-bookmarks": {
+				"Default/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin\", \"url\": \"https://github.com/x-ryoppippi/dupin\", \"guid\": \"g1\"}, {\"type\": \"url\", \"name\": \"Bookmarklet\", \"url\": \"javascript:alert(1)\", \"guid\": \"g2\"}, {\"type\": \"url\", \"name\": \"Garbled\\u0090\\u008d title\\u202e\", \"url\": \"https://example.com/garbled\", \"guid\": \"g5\"}, {\"type\": \"url\", \"name\": \"Broken URL\", \"url\": \"https://example.com/a\\u0090b\", \"guid\": \"g6\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": [{\"type\": \"folder\", \"name\": \"Research\", \"children\": [{\"type\": \"url\", \"name\": \"Google Scholar\", \"url\": \"https://scholar.google.com/\", \"guid\": \"g3\"}, {\"type\": \"url\", \"name\": \"\\u6771\\u4eac\\u5927\\u5b66\", \"url\": \"https://www.u-tokyo.ac.jp/\", \"guid\": \"g4\"}]}]}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}",
+				"Local State": "{\"profile\": {\"info_cache\": {\"Default\": {\"name\": \"Personal\"}, \"Profile 3\": {\"name\": \"Work\"}, \"Profile 9\": {\"name\": \"Empty\"}}, \"last_used\": \"Profile 3\"}}",
+				"Profile 3/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin docs\", \"url\": \"https://dupin.app/docs/\", \"guid\": \"w1\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": []}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}"
+			}
+		}
+	},
+	"preferences": {
+		"chrome": true,
+		"openIn": "Default browser",
+		"profiles": "Last used profile"
+	},
+	"steps": [
+		{
+			"query": "dupin",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://dupin.app/docs/"
+							},
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Profile 3",
+										"url": "https://dupin.app/docs/"
+									}
+								},
+								"title": "Open in Chrome (Work)"
+							},
+							{
+								"copy": "https://dupin.app/docs/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Profile 3/w1",
+						"keywords": [
+							"dupin.app",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://dupin.app/docs/",
+						"title": "Dupin docs"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"activate": "open",
+			"expect": {
+				"effect": {
+					"url": "https://dupin.app/docs/"
+				}
+			}
+		}
+	]
+}

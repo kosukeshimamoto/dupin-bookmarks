@@ -1,0 +1,368 @@
+{
+	"fixture": 1,
+	"description": "Finds bookmarks across Chrome profiles and opens one in the profile it belongs to.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chrome-bookmarks": {
+				"Default/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin\", \"url\": \"https://github.com/x-ryoppippi/dupin\", \"guid\": \"g1\"}, {\"type\": \"url\", \"name\": \"Bookmarklet\", \"url\": \"javascript:alert(1)\", \"guid\": \"g2\"}, {\"type\": \"url\", \"name\": \"Garbled\\u0090\\u008d title\\u202e\", \"url\": \"https://example.com/garbled\", \"guid\": \"g5\"}, {\"type\": \"url\", \"name\": \"Broken URL\", \"url\": \"https://example.com/a\\u0090b\", \"guid\": \"g6\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": [{\"type\": \"folder\", \"name\": \"Research\", \"children\": [{\"type\": \"url\", \"name\": \"Google Scholar\", \"url\": \"https://scholar.google.com/\", \"guid\": \"g3\"}, {\"type\": \"url\", \"name\": \"\\u6771\\u4eac\\u5927\\u5b66\", \"url\": \"https://www.u-tokyo.ac.jp/\", \"guid\": \"g4\"}]}]}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}",
+				"Local State": "{\"profile\": {\"info_cache\": {\"Default\": {\"name\": \"Personal\"}, \"Profile 3\": {\"name\": \"Work\"}, \"Profile 9\": {\"name\": \"Empty\"}}, \"last_used\": \"Profile 3\"}}",
+				"Profile 3/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin docs\", \"url\": \"https://dupin.app/docs/\", \"guid\": \"w1\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": []}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}"
+			}
+		},
+		"exec": [
+			{
+				"profile": "open-in-chrome",
+				"args": [
+					"-na",
+					"Google Chrome",
+					"--args",
+					"--profile-directory=Default",
+					"https://github.com/x-ryoppippi/dupin"
+				],
+				"status": 0,
+				"stdout": "",
+				"stderr": ""
+			}
+		]
+	},
+	"preferences": {
+		"chrome": true
+	},
+	"steps": [
+		{
+			"query": "dupin",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://github.com/x-ryoppippi/dupin"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://github.com/x-ryoppippi/dupin"
+							},
+							{
+								"copy": "https://github.com/x-ryoppippi/dupin",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g1",
+						"keywords": [
+							"github.com",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://github.com/x-ryoppippi/dupin",
+						"title": "Dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Work"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Profile 3",
+										"url": "https://dupin.app/docs/"
+									}
+								},
+								"title": "Open in Chrome (Work)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://dupin.app/docs/"
+							},
+							{
+								"copy": "https://dupin.app/docs/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Profile 3/w1",
+						"keywords": [
+							"dupin.app",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://dupin.app/docs/",
+						"title": "Dupin docs"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"activate": "Open in Chrome (Personal)",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "openInChrome",
+						"data": {
+							"profile": "Default",
+							"url": "https://github.com/x-ryoppippi/dupin"
+						}
+					}
+				},
+				"panel": "hide"
+			}
+		},
+		{
+			"query": "scholar",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Research"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://scholar.google.com/"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://scholar.google.com/"
+							},
+							{
+								"copy": "https://scholar.google.com/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g3",
+						"keywords": [
+							"scholar.google.com",
+							"Other bookmarks",
+							"Research"
+						],
+						"subtitle": "https://scholar.google.com/",
+						"title": "Google Scholar"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "Research",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Research"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://scholar.google.com/"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://scholar.google.com/"
+							},
+							{
+								"copy": "https://scholar.google.com/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g3",
+						"keywords": [
+							"scholar.google.com",
+							"Other bookmarks",
+							"Research"
+						],
+						"subtitle": "https://scholar.google.com/",
+						"title": "Google Scholar"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Research"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://www.u-tokyo.ac.jp/"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://www.u-tokyo.ac.jp/"
+							},
+							{
+								"copy": "https://www.u-tokyo.ac.jp/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g4",
+						"keywords": [
+							"u-tokyo.ac.jp",
+							"Other bookmarks",
+							"Research"
+						],
+						"subtitle": "https://www.u-tokyo.ac.jp/",
+						"title": "東京大学"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "東京",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Research"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://www.u-tokyo.ac.jp/"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://www.u-tokyo.ac.jp/"
+							},
+							{
+								"copy": "https://www.u-tokyo.ac.jp/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g4",
+						"keywords": [
+							"u-tokyo.ac.jp",
+							"Other bookmarks",
+							"Research"
+						],
+						"subtitle": "https://www.u-tokyo.ac.jp/",
+						"title": "東京大学"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "garbled",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://example.com/garbled"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://example.com/garbled"
+							},
+							{
+								"copy": "https://example.com/garbled",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g5",
+						"keywords": [
+							"example.com",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://example.com/garbled",
+						"title": "Garbled title"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "broken url",
+			"expect": {
+				"rows": []
+			}
+		}
+	]
+}

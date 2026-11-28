@@ -1,0 +1,313 @@
+{
+	"fixture": 1,
+	"description": "Lists Safari's Favorites, menu and Reading List beside Chrome, and Enter opens a Safari bookmark in Safari.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chrome-bookmarks": {
+				"Default/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin\", \"url\": \"https://github.com/x-ryoppippi/dupin\", \"guid\": \"g1\"}, {\"type\": \"url\", \"name\": \"Bookmarklet\", \"url\": \"javascript:alert(1)\", \"guid\": \"g2\"}, {\"type\": \"url\", \"name\": \"Garbled\\u0090\\u008d title\\u202e\", \"url\": \"https://example.com/garbled\", \"guid\": \"g5\"}, {\"type\": \"url\", \"name\": \"Broken URL\", \"url\": \"https://example.com/a\\u0090b\", \"guid\": \"g6\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": [{\"type\": \"folder\", \"name\": \"Research\", \"children\": [{\"type\": \"url\", \"name\": \"Google Scholar\", \"url\": \"https://scholar.google.com/\", \"guid\": \"g3\"}, {\"type\": \"url\", \"name\": \"\\u6771\\u4eac\\u5927\\u5b66\", \"url\": \"https://www.u-tokyo.ac.jp/\", \"guid\": \"g4\"}]}]}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}",
+				"Local State": "{\"profile\": {\"info_cache\": {\"Default\": {\"name\": \"Personal\"}, \"Profile 3\": {\"name\": \"Work\"}, \"Profile 9\": {\"name\": \"Empty\"}}, \"last_used\": \"Profile 3\"}}",
+				"Profile 3/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin docs\", \"url\": \"https://dupin.app/docs/\", \"guid\": \"w1\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": []}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}"
+			}
+		},
+		"exec": [
+			{
+				"profile": "safari-bookmarks",
+				"args": [
+					"-convert",
+					"xml1",
+					"-o",
+					"-",
+					"Library/Safari/Bookmarks.plist"
+				],
+				"status": 0,
+				"stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeProxy</string><key>Title</key><string>History</string><key>WebBookmarkUUID</key><string>h0</string></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>BookmarksBar</string><key>WebBookmarkUUID</key><string>b0</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s1</string><key>URLString</key><string>https://www.apple.com/</string><key>URIDictionary</key><dict><key>title</key><string>Apple &amp; Co</string></dict><key>Sync</key><dict><key>Key</key><string>x</string><key>ServerData</key><data>\n\tAAEC\n\t</data></dict></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>Papers</string><key>WebBookmarkUUID</key><string>f1</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s2</string><key>URLString</key><string>https://www.nber.org/papers</string><key>URIDictionary</key><dict><key>title</key><string>NBER Working Papers</string></dict></dict></array></dict></array></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>BookmarksMenu</string><key>WebBookmarkUUID</key><string>m0</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s3</string><key>URLString</key><string>javascript:void(0)</string><key>URIDictionary</key><dict><key>title</key><string>Bookmarklet</string></dict></dict></array></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>com.apple.ReadingList</string><key>WebBookmarkUUID</key><string>rl</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>r1</string><key>URLString</key><string>https://example.com/long-read</string><key>URIDictionary</key><dict><key>title</key><string>A long read</string></dict><key>ReadingList</key><dict><key>DateAdded</key><date>2025-12-31T09:00:00Z</date><key>PreviewText</key><string>Why tiling\nwindow managers &amp; launchers matter.</string></dict></dict></array></dict></array><key>Title</key><string></string><key>WebBookmarkFileVersion</key><integer>1</integer><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>WebBookmarkUUID</key><string>root</string></dict>\n</plist>\n",
+				"stderr": ""
+			},
+			{
+				"profile": "open-in-safari",
+				"args": [
+					"-a",
+					"Safari",
+					"https://www.apple.com/"
+				],
+				"status": 0,
+				"stdout": "",
+				"stderr": ""
+			}
+		]
+	},
+	"preferences": {
+		"chrome": true,
+		"safari": true
+	},
+	"steps": [
+		{
+			"query": "apple",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Favorites"
+							},
+							{
+								"tag": "Safari"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInSafari",
+									"data": {
+										"url": "https://www.apple.com/"
+									}
+								},
+								"title": "Open in Safari"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://www.apple.com/"
+							},
+							{
+								"copy": "https://www.apple.com/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "safari/s1",
+						"keywords": [
+							"apple.com",
+							"Favorites"
+						],
+						"subtitle": "https://www.apple.com/",
+						"title": "Apple & Co"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"activate": "Open in Safari",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "openInSafari",
+						"data": {
+							"url": "https://www.apple.com/"
+						}
+					}
+				},
+				"panel": "hide"
+			}
+		},
+		{
+			"query": "nber",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Papers"
+							},
+							{
+								"tag": "Safari"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInSafari",
+									"data": {
+										"url": "https://www.nber.org/papers"
+									}
+								},
+								"title": "Open in Safari"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://www.nber.org/papers"
+							},
+							{
+								"copy": "https://www.nber.org/papers",
+								"title": "Copy URL"
+							}
+						],
+						"id": "safari/s2",
+						"keywords": [
+							"nber.org",
+							"Favorites",
+							"Papers"
+						],
+						"subtitle": "https://www.nber.org/papers",
+						"title": "NBER Working Papers"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "long read",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Reading List"
+							},
+							{
+								"tag": "Safari"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInSafari",
+									"data": {
+										"url": "https://example.com/long-read"
+									}
+								},
+								"title": "Open in Safari"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://example.com/long-read"
+							},
+							{
+								"copy": "https://example.com/long-read",
+								"title": "Copy URL"
+							}
+						],
+						"detail": {
+							"markdown": "Why tiling window managers & launchers matter."
+						},
+						"id": "safari/r1",
+						"keywords": [
+							"example.com",
+							"Reading List"
+						],
+						"subtitle": "https://example.com/long-read",
+						"title": "A long read"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "bookmarklet",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks Menu"
+							},
+							{
+								"tag": "Safari"
+							}
+						],
+						"actions": [
+							{
+								"copy": "javascript:void(0)",
+								"title": "Copy URL"
+							}
+						],
+						"id": "safari/s3",
+						"keywords": [
+							"Bookmarks Menu"
+						],
+						"subtitle": "javascript:void(0)",
+						"title": "Bookmarklet"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "javascript:alert(1)"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"copy": "javascript:alert(1)",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g2",
+						"keywords": [
+							"Bookmarks bar"
+						],
+						"subtitle": "javascript:alert(1)",
+						"title": "Bookmarklet"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "dupin docs",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Work"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Profile 3",
+										"url": "https://dupin.app/docs/"
+									}
+								},
+								"title": "Open in Chrome (Work)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://dupin.app/docs/"
+							},
+							{
+								"copy": "https://dupin.app/docs/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Profile 3/w1",
+						"keywords": [
+							"dupin.app",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://dupin.app/docs/",
+						"title": "Dupin docs"
+					}
+				],
+				"selected": 0
+			}
+		}
+	]
+}

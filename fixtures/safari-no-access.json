@@ -1,0 +1,345 @@
+{
+	"fixture": 1,
+	"description": "Without Full Disk Access, one row says how to give it, and Chrome is still listed.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chrome-bookmarks": {
+				"Default/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin\", \"url\": \"https://github.com/x-ryoppippi/dupin\", \"guid\": \"g1\"}, {\"type\": \"url\", \"name\": \"Bookmarklet\", \"url\": \"javascript:alert(1)\", \"guid\": \"g2\"}, {\"type\": \"url\", \"name\": \"Garbled\\u0090\\u008d title\\u202e\", \"url\": \"https://example.com/garbled\", \"guid\": \"g5\"}, {\"type\": \"url\", \"name\": \"Broken URL\", \"url\": \"https://example.com/a\\u0090b\", \"guid\": \"g6\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": [{\"type\": \"folder\", \"name\": \"Research\", \"children\": [{\"type\": \"url\", \"name\": \"Google Scholar\", \"url\": \"https://scholar.google.com/\", \"guid\": \"g3\"}, {\"type\": \"url\", \"name\": \"\\u6771\\u4eac\\u5927\\u5b66\", \"url\": \"https://www.u-tokyo.ac.jp/\", \"guid\": \"g4\"}]}]}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}",
+				"Local State": "{\"profile\": {\"info_cache\": {\"Default\": {\"name\": \"Personal\"}, \"Profile 3\": {\"name\": \"Work\"}, \"Profile 9\": {\"name\": \"Empty\"}}, \"last_used\": \"Profile 3\"}}",
+				"Profile 3/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Dupin docs\", \"url\": \"https://dupin.app/docs/\", \"guid\": \"w1\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": []}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}"
+			}
+		},
+		"exec": [
+			{
+				"profile": "safari-bookmarks",
+				"args": [
+					"-convert",
+					"xml1",
+					"-o",
+					"-",
+					"Library/Safari/Bookmarks.plist"
+				],
+				"status": 1,
+				"stdout": "",
+				"stderr": "Library/Safari/Bookmarks.plist: (The file “Bookmarks.plist” couldn’t be opened because you don’t have permission to view it.)"
+			}
+		]
+	},
+	"preferences": {
+		"chrome": true,
+		"safari": true
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"actions": [],
+						"detail": {
+							"markdown": "Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Turn off **Search Safari bookmarks** in Settings → Extensions → Bookmarks."
+						},
+						"icon": "sf:lock.shield",
+						"id": "setup/safari",
+						"subtitle": "System Settings → Privacy & Security → Full Disk Access → turn on Dupin",
+						"title": "Safari bookmarks need Full Disk Access for Dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://github.com/x-ryoppippi/dupin"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://github.com/x-ryoppippi/dupin"
+							},
+							{
+								"copy": "https://github.com/x-ryoppippi/dupin",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g1",
+						"keywords": [
+							"github.com",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://github.com/x-ryoppippi/dupin",
+						"title": "Dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "javascript:alert(1)"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"copy": "javascript:alert(1)",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g2",
+						"keywords": [
+							"Bookmarks bar"
+						],
+						"subtitle": "javascript:alert(1)",
+						"title": "Bookmarklet"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://example.com/garbled"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://example.com/garbled"
+							},
+							{
+								"copy": "https://example.com/garbled",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g5",
+						"keywords": [
+							"example.com",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://example.com/garbled",
+						"title": "Garbled title"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Research"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://scholar.google.com/"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://scholar.google.com/"
+							},
+							{
+								"copy": "https://scholar.google.com/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g3",
+						"keywords": [
+							"scholar.google.com",
+							"Other bookmarks",
+							"Research"
+						],
+						"subtitle": "https://scholar.google.com/",
+						"title": "Google Scholar"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Research"
+							},
+							{
+								"tag": "Personal"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Default",
+										"url": "https://www.u-tokyo.ac.jp/"
+									}
+								},
+								"title": "Open in Chrome (Personal)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://www.u-tokyo.ac.jp/"
+							},
+							{
+								"copy": "https://www.u-tokyo.ac.jp/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Default/g4",
+						"keywords": [
+							"u-tokyo.ac.jp",
+							"Other bookmarks",
+							"Research"
+						],
+						"subtitle": "https://www.u-tokyo.ac.jp/",
+						"title": "東京大学"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Work"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Profile 3",
+										"url": "https://dupin.app/docs/"
+									}
+								},
+								"title": "Open in Chrome (Work)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://dupin.app/docs/"
+							},
+							{
+								"copy": "https://dupin.app/docs/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Profile 3/w1",
+						"keywords": [
+							"dupin.app",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://dupin.app/docs/",
+						"title": "Dupin docs"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "full disk",
+			"expect": {
+				"rows": [
+					{
+						"actions": [],
+						"detail": {
+							"markdown": "Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Turn off **Search Safari bookmarks** in Settings → Extensions → Bookmarks."
+						},
+						"icon": "sf:lock.shield",
+						"id": "setup/safari",
+						"subtitle": "System Settings → Privacy & Security → Full Disk Access → turn on Dupin",
+						"title": "Safari bookmarks need Full Disk Access for Dupin"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "dupin docs",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Work"
+							}
+						],
+						"actions": [
+							{
+								"run": {
+									"action": "openInChrome",
+									"data": {
+										"profile": "Profile 3",
+										"url": "https://dupin.app/docs/"
+									}
+								},
+								"title": "Open in Chrome (Work)"
+							},
+							{
+								"title": "Open in Default Browser",
+								"url": "https://dupin.app/docs/"
+							},
+							{
+								"copy": "https://dupin.app/docs/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "Profile 3/w1",
+						"keywords": [
+							"dupin.app",
+							"Bookmarks bar"
+						],
+						"subtitle": "https://dupin.app/docs/",
+						"title": "Dupin docs"
+					}
+				],
+				"selected": 0
+			}
+		}
+	]
+}

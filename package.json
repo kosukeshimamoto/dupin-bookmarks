@@ -1,0 +1,54 @@
+{
+	"name": "bookmarks",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "Search Safari and Google Chrome bookmarks, and Safari's Reading List, in Dupin.",
+	"keywords": ["dupin-extension"],
+	"dupin": {
+		"title": "Bookmarks",
+		"keyword": "bm",
+		"icon": "sf:bookmark",
+		"main": "src/main.ts",
+		"preferences": {
+			"safari": { "type": "checkbox", "title": "Search Safari bookmarks (needs Full Disk Access)", "default": false },
+			"readingList": { "type": "checkbox", "title": "Include Safari Reading List", "default": true },
+			"chrome": { "type": "checkbox", "title": "Search Chrome bookmarks", "default": false },
+			"profiles": {
+				"type": "select",
+				"title": "Chrome profiles",
+				"options": ["All profiles", "Last used profile"],
+				"default": "All profiles"
+			},
+			"openIn": {
+				"type": "select",
+				"title": "Open bookmarks in",
+				"options": ["Source browser", "Default browser"],
+				"default": "Source browser"
+			}
+		},
+		"capabilities": {
+			"files": {
+				"chrome-bookmarks": { "kind": "directory", "access": ["read", "list"], "path": "~/Library/Application Support/Google/Chrome" }
+			},
+			"exec": {
+				"safari-bookmarks": {
+					"program": "/usr/bin/plutil",
+					"args": ["-convert", "xml1", "-o", "-", "Library/Safari/Bookmarks.plist"],
+					"output": true,
+					"outputBytes": 1048576,
+					"background": true
+				},
+				"open-in-safari": {
+					"program": "/usr/bin/open",
+					"args": ["-a", "Safari", "{url}"]
+				},
+				"open-in-chrome": {
+					"program": "/usr/bin/open",
+					"args": ["-na", "Google Chrome", "--args", "--profile-directory={profile}", "{url}"]
+				}
+			}
+		}
+	}
+}
