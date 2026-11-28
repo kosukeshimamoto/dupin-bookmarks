@@ -36,10 +36,6 @@
 			}
 		]
 	},
-	"preferences": {
-		"chrome": true,
-		"safari": true
-	},
 	"steps": [
 		{
 			"query": "",
@@ -48,7 +44,7 @@
 					{
 						"actions": [],
 						"detail": {
-							"markdown": "Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Turn off **Search Safari bookmarks** in Settings → Extensions → Bookmarks."
+							"markdown": "Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Revoke “exec:safari-bookmarks” in Settings → Extensions → Bookmarks."
 						},
 						"icon": "sf:lock.shield",
 						"id": "setup/safari",
@@ -285,7 +281,7 @@
 					{
 						"actions": [],
 						"detail": {
-							"markdown": "Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Turn off **Search Safari bookmarks** in Settings → Extensions → Bookmarks."
+							"markdown": "Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Revoke “exec:safari-bookmarks” in Settings → Extensions → Bookmarks."
 						},
 						"icon": "sf:lock.shield",
 						"id": "setup/safari",

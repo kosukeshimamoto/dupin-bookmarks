@@ -27,10 +27,10 @@
 				"stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeProxy</string><key>Title</key><string>History</string><key>WebBookmarkUUID</key><string>h0</string></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>BookmarksBar</string><key>WebBookmarkUUID</key><string>b0</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s1</string><key>URLString</key><string>https://www.apple.com/</string><key>URIDictionary</key><dict><key>title</key><string>Apple &amp; Co</string></dict><key>Sync</key><dict><key>Key</key><string>x</string><key>ServerData</key><data>\n\tAAEC\n\t</data></dict></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>Papers</string><key>WebBookmarkUUID</key><string>f1</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>s2</string><key>URLString</key><string>https://www.nber.org/papers</string><key>URIDictionary</key><dict><key>title</key><string>NBER Working Papers</string></dict></dict></array></dict></array></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Title</key><string>com.apple.ReadingList</string><key>WebBookmarkUUID</key><string>rl</string><key>Children</key><array><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>r2</string><key>URLString</key><string>https://example.com/kept</string><key>URIDictionary</key><dict><key>title</key><string>Kept whole</string></dict></dict><dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string><key>WebBookmarkUUID</key><string>r3</string><key>URLString</key><string>https://ex",
 				"stderr": ""
 			}
-		]
-	},
-	"preferences": {
-		"safari": true
+		],
+		"consent": {
+			"files:chrome-bookmarks": "deny"
+		}
 	},
 	"steps": [
 		{

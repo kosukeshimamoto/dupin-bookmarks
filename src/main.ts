@@ -69,45 +69,35 @@ class Setup {
  * each part reads only the sources it lists from.
  */
 export async function items(ctx: ItemsContext): Promise<ItemsResult> {
-	const sources: (Source | Setup)[] = [];
-	if (ctx.preferences.safari === true) sources.push({ browser: 'safari' });
-	if (ctx.preferences.chrome === true) sources.push(...(await chromeSources(ctx.preferences.profiles === 'Last used profile')));
-	if (ctx.preferences.safari !== true && ctx.preferences.chrome !== true) {
-		sources.push(
-			new Setup({
-				id: 'setup/browsers',
-				title: 'Choose the browsers to search',
-				subtitle: 'Settings → Extensions → Bookmarks: turn on Safari, Chrome or both',
-				icon: 'sf:gearshape',
-			}),
-		);
-	}
-	const tagged = sources.filter((source) => !(source instanceof Setup)).length > 1;
-	const viaSource = ctx.preferences.openIn !== 'Default browser';
 	const first = ctx.reason !== 'more';
-	let [index, offset] = parseCursor(first ? null : ctx.cursor);
+	let [index, offset, soon] = parseCursor(first ? null : ctx.cursor);
+	// The browsers to search are the ones allowed: Dupin asks for each, and Deny leaves one out.
+	const sources: Source[] = [{ browser: 'safari' }];
+	const chrome = await chromeSources();
+	if (chrome === 'waiting') soon = true;
+	else sources.push(...chrome);
+	const tagged = sources.length > 1;
 
 	const part: CatalogueItem[] = [];
 	let bytes = 0;
-	let setups = 0;
 	for (; index < sources.length; index++, offset = 0) {
 		const source = sources[index];
-		const marks = source instanceof Setup ? source : await bookmarks(source, ctx.preferences.readingList !== false);
-		const rows = marks instanceof Setup ? [marks.item] : marks;
-		if (marks instanceof Setup) setups++;
+		const marks = await bookmarks(source);
+		const rows = marks instanceof Setup ? [marks.item] : marks === 'waiting' ? [] : marks;
+		if (!Array.isArray(marks)) soon = true;
 		for (; offset < rows.length; offset++) {
 			const mark = rows[offset];
-			const item = 'id' in mark ? mark : row(mark, source as Source, viaSource, tagged);
+			const item = 'id' in mark ? mark : row(mark, source, tagged);
 			const size = utf8Length(JSON.stringify(item));
 			if (part.length === PART_ITEMS || bytes + size > PART_BYTES) {
-				return answer(part, first, { more: true, cursor: `${index}:${offset}` });
+				return answer(part, first, { more: true, cursor: `${index}:${offset}:${soon ? 1 : 0}` });
 			}
 			part.push(item);
 			bytes += size;
 		}
 	}
-	// A setup row goes once it's done, so ask again soon while one shows.
-	return answer(part, first, { ttl: setups ? 30 : 600 });
+	// While a browser waits for a grant or Full Disk Access, ask again soon, so it shows once given.
+	return answer(part, first, { ttl: soon ? 5 : 600 });
 }
 
 /** The first part replaces the catalogue; each later part adds to the ones before it. */
@@ -130,36 +120,41 @@ export const actions: Actions = {
 	},
 };
 
-function parseCursor(cursor: string | null): [number, number] {
-	const match = cursor ? /^(\d+):(\d+)$/.exec(cursor) : null;
-	return match ? [Number(match[1]), Number(match[2])] : [0, 0];
+/** `<source index>:<bookmark offset>:<1 when a browser waits>`. */
+function parseCursor(cursor: string | null): [number, number, boolean] {
+	const match = cursor ? /^(\d+):(\d+):([01])$/.exec(cursor) : null;
+	return match ? [Number(match[1]), Number(match[2]), match[3] === '1'] : [0, 0, false];
 }
 
-async function bookmarks(source: Source, readingList: boolean): Promise<Bookmark[] | Setup> {
-	return source.browser === 'safari' ? safariBookmarks(readingList) : chromeBookmarks(source.profile);
+/** A source's bookmarks, a row saying what it needs, or `waiting` while Dupin asks for its grant. */
+async function bookmarks(source: Source): Promise<Bookmark[] | Setup | 'waiting'> {
+	return source.browser === 'safari' ? safariBookmarks() : chromeBookmarks(source.profile);
 }
 
-/** Each Chrome profile as a source; none without Chrome, or until its folder may be read, which Dupin asks for. */
-async function chromeSources(lastUsedOnly: boolean): Promise<Source[]> {
+/** `waiting` while Dupin asks for the scope; nothing once it is denied or can't be used. */
+function unread(error: unknown): [] | 'waiting' {
+	return error instanceof DupinError && error.code === 'needs-consent' ? 'waiting' : [];
+}
+
+/** Each Chrome profile as a source, none without Chrome or once denied, or `waiting` while Dupin asks. */
+async function chromeSources(): Promise<Source[] | 'waiting'> {
 	let profiles: Profile[];
 	try {
-		profiles = await chromeProfiles(lastUsedOnly);
-	} catch {
-		return [];
+		profiles = await chromeProfiles();
+	} catch (error) {
+		return unread(error);
 	}
 	const many = profiles.length > 1;
 	return profiles.map((profile) => ({ browser: 'chrome', profile, tag: many ? profile.name : 'Chrome' }));
 }
 
 /** Chrome's profiles as Local State lists them, or the profile folders when it can't be read. */
-async function chromeProfiles(lastUsedOnly: boolean): Promise<Profile[]> {
+async function chromeProfiles(): Promise<Profile[]> {
 	let profiles: Profile[] = [];
-	let lastUsed: string | undefined;
 	try {
 		const state = JSON.parse(await files.readText(CHROME, 'Local State', { limit: READ_LIMIT }));
 		const cache: Record<string, { name?: string }> = state?.profile?.info_cache ?? {};
 		profiles = Object.keys(cache).map((dir) => ({ dir, name: oneLine(cache[dir]?.name ?? '') || dir }));
-		lastUsed = state?.profile?.last_used;
 	} catch (error) {
 		// Without a grant listing fails too; without Chrome, listing fails with `not-found`.
 		if (error instanceof DupinError && CONSENT_CODES.has(error.code)) throw error;
@@ -170,9 +165,7 @@ async function chromeProfiles(lastUsedOnly: boolean): Promise<Profile[]> {
 			.filter((entry) => entry.kind === 'directory' && /^(Default|Profile \d+)$/.test(entry.name))
 			.map((entry) => ({ dir: entry.name, name: entry.name }));
 	}
-	if (!lastUsedOnly) return profiles;
-	const last = profiles.find((profile) => profile.dir === lastUsed) ?? profiles[0];
-	return last ? [last] : [];
+	return profiles;
 }
 
 /** A profile's bookmarks in Chrome's order; none when it has no readable Bookmarks file. */
@@ -206,13 +199,12 @@ async function chromeBookmarks(profile: Profile): Promise<Bookmark[]> {
  * Safari's bookmarks, Favorites first, then the Reading List when it is wanted. What plutil writes
  * past 1 MiB is cut off; the bookmarks that arrived whole are kept, and the Reading List comes last.
  */
-async function safariBookmarks(readingList: boolean): Promise<Bookmark[] | Setup> {
+async function safariBookmarks(): Promise<Bookmark[] | Setup | 'waiting'> {
 	let result;
 	try {
 		result = await exec.run(SAFARI);
-	} catch {
-		// Until plutil may run, Dupin asks for it above the rows.
-		return [];
+	} catch (error) {
+		return unread(error);
 	}
 	if (result.code !== 0) return /permission|not permitted/i.test(result.stderr ?? '') ? FULL_DISK_ACCESS : [];
 	const root = parsePlist(result.stdout ?? '') as SafariNode | undefined;
@@ -241,7 +233,7 @@ async function safariBookmarks(readingList: boolean): Promise<Bookmark[] | Setup
 	const reading = (node: SafariNode) => node.Title === 'com.apple.ReadingList';
 	// Favorites and folders first, then the Reading List, which can be long.
 	for (const child of children.filter((node) => !reading(node))) walk(child, []);
-	if (readingList) for (const child of children.filter(reading)) walk(child, []);
+	for (const child of children.filter(reading)) walk(child, []);
 	return found;
 }
 
@@ -253,11 +245,11 @@ const FULL_DISK_ACCESS = new Setup({
 	icon: 'sf:lock.shield',
 	detail: {
 		markdown:
-			'Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Turn off **Search Safari bookmarks** in Settings → Extensions → Bookmarks.',
+			'Full Disk Access lets Dupin, and the programs it runs for you, read all your protected data, such as Mail and Messages. Rather not? Revoke “exec:safari-bookmarks” in Settings → Extensions → Bookmarks.',
 	},
 });
 
-function row(mark: Bookmark, source: Source, viaSource: boolean, tagged: boolean): CatalogueItem {
+function row(mark: Bookmark, source: Source, tagged: boolean): CatalogueItem {
 	const web = /^https?:\/\//i.test(mark.url);
 	const host = hostOf(mark.url);
 	const inSource: Action | undefined =
@@ -270,11 +262,10 @@ function row(mark: Bookmark, source: Source, viaSource: boolean, tagged: boolean
 			: web
 				? { title: 'Open in Safari', run: 'openInSafari', data: { url: mark.url } }
 				: undefined;
-	// Enter opens the bookmark in its own browser, or with `url` in the default browser.
-	const openUrl = web && !viaSource;
+	// Enter opens the bookmark in the browser it comes from.
 	const actions: Action[] = [
 		...(inSource ? [inSource] : []),
-		...(viaSource && web ? [{ title: 'Open in Default Browser', open: mark.url }] : []),
+		...(web ? [{ title: 'Open in Default Browser', open: mark.url }] : []),
 		{ title: 'Copy URL', copy: mark.url },
 	];
 
@@ -284,7 +275,6 @@ function row(mark: Bookmark, source: Source, viaSource: boolean, tagged: boolean
 		id: clip(mark.key, 128),
 		title: clip(mark.title, 512),
 		subtitle: clip(mark.url, 256),
-		...(openUrl ? { url: mark.url } : {}),
 		...(mark.added ? { time: mark.added } : {}),
 		...(mark.preview ? { detail: { markdown: clip(mark.preview, MAX_PREVIEW_BYTES) } } : {}),
 		keywords: [host, ...mark.folders.slice(-3)]

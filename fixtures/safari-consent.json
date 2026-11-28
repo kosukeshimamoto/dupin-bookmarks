@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Before plutil is allowed, nothing is listed: Dupin asks for it above the rows.",
+	"description": "While plutil waits to be allowed, nothing is listed: Dupin asks for it above the rows.",
 	"environment": {
 		"now": "2026-01-01T09:00:00Z",
 		"seed": 1,
@@ -14,11 +14,9 @@
 	},
 	"replies": {
 		"consent": {
-			"exec:safari-bookmarks": "pending"
+			"exec:safari-bookmarks": "pending",
+			"files:chrome-bookmarks": "deny"
 		}
-	},
-	"preferences": {
-		"safari": true
 	},
 	"steps": [
 		{

@@ -34,10 +34,10 @@
 				"stdout": "",
 				"stderr": ""
 			}
-		]
-	},
-	"preferences": {
-		"chrome": true
+		],
+		"consent": {
+			"exec:safari-bookmarks": "deny"
+		}
 	},
 	"steps": [
 		{

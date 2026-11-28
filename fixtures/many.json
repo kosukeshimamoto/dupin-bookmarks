@@ -19,10 +19,10 @@
 				"Local State": "{\"profile\": {\"info_cache\": {\"Default\": {\"name\": \"Personal\"}, \"Profile 1\": {\"name\": \"Second\"}}, \"last_used\": \"Default\"}}",
 				"Profile 1/Bookmarks": "{\"roots\": {\"bookmark_bar\": {\"type\": \"folder\", \"name\": \"Bookmarks bar\", \"children\": [{\"type\": \"url\", \"name\": \"Last one\", \"url\": \"https://example.org/last\", \"guid\": \"z1\"}]}, \"other\": {\"type\": \"folder\", \"name\": \"Other bookmarks\", \"children\": []}, \"synced\": {\"type\": \"folder\", \"name\": \"Mobile bookmarks\", \"children\": []}}, \"version\": 1}"
 			}
+		},
+		"consent": {
+			"exec:safari-bookmarks": "deny"
 		}
-	},
-	"preferences": {
-		"chrome": true
 	},
 	"steps": [
 		{

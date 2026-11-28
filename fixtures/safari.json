@@ -47,10 +47,6 @@
 			}
 		]
 	},
-	"preferences": {
-		"chrome": true,
-		"safari": true
-	},
 	"steps": [
 		{
 			"query": "apple",
